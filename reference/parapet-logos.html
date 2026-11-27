@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Parapet — logo concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0d1017; --ink-2: #161a22; --ink-line: #2a303c; --ink-muted: #8a91a0; --paper: #f1f2f4; --muted: #5d6472; --blue: #2f55ff; --blue-light: #93a6ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; background: var(--paper); color: var(--ink); font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; padding: 72px 80px 90px; }
+svg { display: block; }
+.head { display: flex; justify-content: space-between; align-items: end; }
+.head h1 { font-size: 56px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.head h1 span { color: var(--blue); }
+.head p { max-width: 30em; font-size: 17px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+.c { border-radius: 32px; background: #fff; overflow: hidden; }
+.c__dark { position: relative; height: 330px; margin: 10px 10px 0; border-radius: 24px; background: var(--ink); display: grid; place-items: center; }
+.c__dark .big { width: 132px; height: 132px; }
+.c__dark .tag { position: absolute; left: 22px; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ink-2); color: #fff; font-size: 17px; font-weight: 700; }
+.c__dark .lock-d { position: absolute; left: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.05em; }
+.c__dark .lock-d svg { width: 34px; height: 34px; }
+.c__dark .sizes { position: absolute; right: 22px; bottom: 22px; display: flex; align-items: end; gap: 14px; }
+.c__row { display: flex; align-items: center; justify-content: space-between; margin: 10px 10px 0; padding: 26px 26px; border-radius: 24px; background: var(--paper); }
+.lock { display: flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 700; letter-spacing: -.055em; }
+.lock svg { width: 46px; height: 46px; }
+.icons { display: flex; align-items: end; gap: 14px; }
+.app { width: 64px; height: 64px; border-radius: 17px; background: var(--blue); display: grid; place-items: center; }
+.app svg { width: 40px; height: 40px; }
+.fav { display: grid; place-items: center; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #e1e3e8; }
+.fav32 { width: 40px; height: 40px; } .fav32 svg { width: 24px; height: 24px; }
+.fav16 { width: 26px; height: 26px; border-radius: 6px; } .fav16 svg { width: 16px; height: 16px; }
+.c__txt { padding: 24px 30px 30px; }
+.c__txt h3 { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; letter-spacing: -.035em; }
+.c__txt h3 span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); align-self: center; }
+.c__txt p { margin-top: 8px; font-size: 15.5px; color: var(--muted); max-width: 36em; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Parapet<span> logo concepts.</span></h1>
+    <p>Four marks for a 24/7 security team. Each one is shown on the dark hero block, as a lockup on paper, as an app icon and at favicon sizes.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+// Each mark is a function of (main colour, accent colour) returning SVG inner markup on a 48x48 grid.
+const crenCircle = (R, r, n, cx = 24, cy = 24) => {
+  // round tower seen from above: rim alternates between R (merlon) and r (gap)
+  let d = '', seg = (Math.PI * 2) / (n * 2), start = -Math.PI / 2 - seg / 2;
+  for (let i = 0; i < n * 2; i++) {
+    const rad = i % 2 === 0 ? R : r, a0 = start + i * seg, a1 = a0 + seg;
+    const p0 = [cx + rad * Math.cos(a0), cy + rad * Math.sin(a0)], p1 = [cx + rad * Math.cos(a1), cy + rad * Math.sin(a1)];
+    d += (i === 0 ? `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}` : `L${p0[0].toFixed(2)} ${p0[1].toFixed(2)}`) + `A${rad} ${rad} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+  }
+  return d + 'Z';
+};
+const marks = {
+  A: (m, a, tile = true) => (tile ? `<rect width="48" height="48" rx="13" fill="${a}"/>` : '') +
+     `<path fill-rule="evenodd" d="M8 36V15h6.5v5h3v-5h6.5v5h3v-5h6.5v5h3v-5H40v21zM21.5 36v-3.5a2.5 2.5 0 0 1 5 0V36z" fill="${tile ? '#fff' : m}"/>`,
+  B: (m, a) => `<g fill="none" stroke="${m}" stroke-width="4.2" stroke-linecap="round">
+       <path d="M42.79 17.16A20 20 0 1 1 27.47 4.3"/><path d="M13.66 27.76A11 11 0 1 1 22.09 34.83"/></g>
+       <circle cx="24" cy="24" r="4.2" fill="${a}"/><circle cx="36.3" cy="8.2" r="3" fill="${a}"/>`,
+  C: (m, a) => `<path fill-rule="evenodd" d="M10 42V6h16a13 13 0 0 1 0 26h-5v10zM20 26v-8a4 4 0 0 1 8 0v8z" fill="${m}"/><path d="M20 26v-8a4 4 0 0 1 8 0v8z" fill="${a}"/>`,
+  D: (m, a) => `<path d="M3.5 31h7V17h9v14h8V17h9v14" fill="none" stroke="${m}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="43" cy="31" r="3.6" fill="${a}"/>`,
+};
+const info = [
+  ['A', 'Rampart', 'A wall with a small gate', 'The most literal reading of the name: a long, low stretch of wall with a doorway, set in a blue tile. Reads as "protection" without reaching for a shield or a padlock.'],
+  ['B', 'Perimeter', 'Rings, with a watcher at the centre', 'Lifted straight from the page motif: two open rings around a blue core, with a node sitting in the gap. Ties the logo to the network graphics and the hero.'],
+  ['C', 'Gatehouse P', 'A monogram with a lit doorway', 'A heavy geometric P whose counter is an arched gate, lit blue like a guardroom at night. Works as a letter first, so it holds up at 16px and on merch.'],
+  ['D', 'Signal wall', 'A battlement that is also a pulse', 'One stroke that reads two ways: the top of a castle wall and a square monitoring signal, ending in a blue "live" dot. The wall and the watching in a single line.'],
+];
+const grid = document.getElementById('grid');
+const svg = (inner, cls = '') => `<svg viewBox="0 0 48 48" class="${cls}">${inner}</svg>`;
+info.forEach(([k, name, sub, txt]) => {
+  const f = marks[k];
+  const onDark = k === 'A' ? f('#fff', '#2f55ff') : f('#fff', '#2f55ff');
+  const onLight = k === 'A' ? f('#0d1017', '#2f55ff') : f('#0d1017', '#2f55ff');
+  const onBlue = k === 'A' ? f('#fff', '#fff', false) : f('#fff', '#0d1017');
+  const fav = k === 'A' ? f('#0d1017', '#2f55ff') : f('#0d1017', '#2f55ff');
+  grid.insertAdjacentHTML('beforeend', `
+  <div class="c">
+    <div class="c__dark">
+      <span class="tag">${k}</span>
+      ${svg(onDark, 'big')}
+      <div class="lock-d">${svg(onDark)}parapet</div>
+    </div>
+    <div class="c__row">
+      <div class="lock">${svg(onLight)}parapet</div>
+      <div class="icons">
+        <span class="app">${svg(onBlue)}</span>
+        <span class="fav fav32">${svg(fav)}</span>
+        <span class="fav fav16">${svg(fav)}</span>
+      </div>
+    </div>
+    <div class="c__txt"><h3>${name}<span>${sub}</span></h3><p>${txt}</p></div>
+  </div>`);
+});
+</script>
+</body>
+</html>

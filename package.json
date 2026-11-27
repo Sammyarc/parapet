@@ -1,0 +1,23 @@
+{
+  "name": "parapet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "config": {
+    "port": 4416,
+    "icons": {
+      "tile": "#2f55ff",
+      "ogY": 16
+    }
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "check": "node --check assets/js/site-core.js && node --check script.js",
+    "icons": "node scripts/make-icons.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "axe-core": "4.10.3"
+  }
+}

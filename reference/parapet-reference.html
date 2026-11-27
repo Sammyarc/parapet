@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Parapet — design reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Parapet — design reference for Day 14 (cybersecurity), take two.
+   SYSTEM
+   - Colour: ink blocks + cool paper + white cards. One accent (signal blue). Red only for a live threat. Flat only.
+   - Type: Geist only. Display 72/64, tight -0.05em; body 16–18. Two-tone headings: ink + blue (on dark: white + light blue).
+   - Components: .block (dark rounded section), .card (white 28px), .ui (product card 20px: label row, value, detail). Pills: .ok / .bad / .neutral.
+   - Motif: perimeter rings (the "parapet"): concentric rings with nodes, used in hero, network section and CTA.
+   - Rhythm: dark block / paper / dark block / paper / dark block, 140px apart. */
+:root {
+  --ink: #0d1017; --ink-2: #161a22; --ink-3: #1f2430; --ink-line: #2a303c; --ink-muted: #8a91a0;
+  --paper: #f1f2f4; --white: #fff; --line: #e1e3e8; --text: #0d1017; --muted: #5d6472;
+  --blue: #2f55ff; --blue-tint: #e5eaff; --blue-light: #93a6ff; --red: #f0483e; --red-tint: #fde6e4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; background: var(--paper); color: var(--text); font-family: "Geist", sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+svg { width: 1em; height: 1em; flex: none; }
+ul { list-style: none; }
+.wrap { width: 1280px; margin: 0 auto; }
+
+/* type */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+.h2 { margin-top: 18px; font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.h2 span { display: block; color: var(--blue); }
+.lede { font-size: 18px; color: var(--muted); }
+.sec { padding-top: 140px; }
+.sec__head { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: end; }
+
+/* dark block */
+.block { margin: 0 16px; border-radius: 40px; background: var(--ink); color: #fff; overflow: hidden; position: relative; }
+.block .eyebrow { color: var(--blue-light); }
+.block .h2 span { color: var(--blue-light); }
+.block .lede { color: var(--ink-muted); }
+
+/* buttons + pills */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.btn--blue { background: var(--blue); color: #fff; }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn--ghost { box-shadow: inset 0 0 0 1.5px var(--ink-line); color: #fff; }
+.btn--line { box-shadow: inset 0 0 0 1.5px #c9cdd5; }
+.btn .ic { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -14px; border-radius: 50%; background: #fff; color: var(--blue); }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ok { background: var(--blue-tint); color: var(--blue); }
+.bad { background: var(--red-tint); color: #d1342b; }
+.neutral { background: #eef0f3; color: var(--muted); }
+.av { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; }
+
+/* the product card — every UI shot uses this */
+.ui { background: #fff; color: var(--text); border-radius: 20px; padding: 18px 20px; box-shadow: 0 24px 50px -22px rgba(13,16,23,.35), 0 0 0 1px rgba(13,16,23,.05); }
+.ui__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.ui__val { margin-top: 6px; font-size: 30px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+.ui__val small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
+.ui__title { margin-top: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.ui__sub { font-size: 13px; color: var(--muted); }
+.track { display: flex; gap: 4px; margin-top: 14px; }
+.track i { flex: 1; height: 6px; border-radius: 6px; background: var(--blue); }
+.track i.off { background: #e3e6ec; }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.steps3 b { display: block; color: var(--text); font-weight: 600; font-size: 13px; }
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 44px; margin-top: 12px; }
+.bars i { flex: 1; height: var(--h); border-radius: 4px; background: var(--blue-tint); }
+.bars i.on { background: var(--blue); }
+
+/* nav (inside hero block) */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 100px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 700; letter-spacing: -.05em; }
+.logo svg { width: 36px; height: 36px; }
+.nav ul { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--ink-2); }
+.nav ul li { padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+.nav ul li:first-child { background: var(--ink-3); color: #fff; }
+.nav__r { display: flex; align-items: center; gap: 24px; font-size: 14.5px; font-weight: 500; }
+.nav__r .btn { height: 46px; font-size: 15px; }
+
+/* hero */
+.hero__in { display: grid; grid-template-columns: 650px 1fr; gap: 20px; padding: 40px 0 72px; }
+.hero__badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--ink-2); font-size: 13.5px; color: var(--ink-muted); }
+.hero__badge b { padding: 3px 10px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; }
+.hero h1 { margin-top: 28px; font-size: 72px; font-weight: 700; line-height: .98; letter-spacing: -.055em; white-space: nowrap; }
+.hero h1 span { display: block; color: var(--blue-light); }
+.hero .lede { margin-top: 26px; max-width: 31em; }
+.hero__cta { display: flex; gap: 12px; margin-top: 36px; }
+.trust { display: flex; gap: 44px; margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--ink-line); }
+.trust b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+.trust span { font-size: 13.5px; color: var(--ink-muted); }
+.stage { position: relative; height: 640px; }
+.stage__ph { position: absolute; right: 0; top: 0; width: 500px; height: 640px; border-radius: 32px; overflow: hidden; }
+.stage__ph img { object-position: 4% 50%; }
+.stage .rings { position: absolute; right: -150px; top: -60px; width: 860px; height: 860px; }
+.h-inc { position: absolute; left: 0; top: 70px; width: 310px; }
+.h-ana { position: absolute; right: -24px; top: 46px; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; }
+.h-ana .av { width: 42px; height: 42px; }
+.h-ana b { display: block; font-size: 14.5px; font-weight: 600; }
+.h-ana span { font-size: 12.5px; color: var(--muted); }
+.h-mttc { position: absolute; left: 60px; bottom: 56px; width: 240px; }
+.h-dev { position: absolute; right: 30px; bottom: 40px; width: 230px; }
+
+/* logos */
+.logos { display: flex; align-items: center; justify-content: space-between; padding: 44px 0 0; }
+.logos p { font-size: 14px; color: var(--muted); }
+.logos ul { display: flex; gap: 56px; align-items: center; color: #9298a4; font-weight: 700; font-size: 22px; letter-spacing: -.035em; }
+.logos li { display: flex; align-items: center; gap: 8px; }
+.logos li svg { width: 22px; height: 22px; }
+
+/* console section */
+.cons { display: grid; grid-template-columns: 360px 1fr; gap: 16px; margin-top: 56px; }
+.points { display: grid; gap: 12px; align-content: start; }
+.point { padding: 26px; border-radius: 28px; background: #fff; }
+.point .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #eef0f3; font-size: 14px; font-weight: 700; }
+.point h4 { margin-top: 18px; font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.point p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.point.on { background: var(--ink); color: #fff; }
+.point.on .n { background: var(--blue); color: #fff; }
+.point.on p { color: var(--ink-muted); }
+.point .time { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.point.on .time { border-color: var(--ink-line); color: var(--ink-muted); }
+.point .time b { color: var(--text); font-weight: 600; }
+.point.on .time b { color: var(--blue-light); }
+.app { display: grid; grid-template-columns: 200px 1fr; border-radius: 28px; background: #fff; overflow: hidden; }
+.app__side { padding: 22px 14px; border-right: 1px solid var(--line); }
+.app__side .logo { font-size: 19px; padding: 0 8px; }
+.app__side .logo svg { width: 28px; height: 28px; }
+.app__side ul { margin-top: 26px; display: grid; gap: 2px; }
+.app__side li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; font-size: 14px; color: var(--muted); }
+.app__side li.on { background: var(--paper); color: var(--text); font-weight: 600; }
+.app__side li em { font-style: normal; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--red); color: #fff; font-size: 12px; font-weight: 600; }
+.app__main { padding: 22px 26px 26px; }
+.app__top { display: flex; justify-content: space-between; align-items: center; }
+.app__top h5 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); font-size: 13px; }
+.tabs span { padding: 6px 13px; border-radius: 999px; color: var(--muted); }
+.tabs span.on { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(13,16,23,.08); }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.kpi { padding: 16px 18px; border-radius: 18px; background: var(--paper); }
+.kpi small { font-size: 13px; color: var(--muted); }
+.kpi b { display: block; margin-top: 2px; font-size: 30px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+.kpi span { font-size: 12.5px; color: var(--blue); font-weight: 600; }
+.table { margin-top: 18px; }
+.table .tr { display: grid; grid-template-columns: 64px 1fr 120px 40px 110px; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.table .tr:last-child { border-bottom: 0; }
+.table .th { font-size: 12.5px; color: var(--muted); padding-top: 0; }
+.table .t { color: var(--muted); font-size: 13px; }
+.table .dev { color: var(--muted); font-size: 13px; }
+.table .av { width: 28px; height: 28px; }
+.table .hl { margin: 0 -10px; padding: 13px 14px; border-radius: 14px; background: var(--red-tint); border-bottom-color: transparent; }
+
+.app__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.app__foot .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--blue); }
+
+/* services */
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.svc__card { border-radius: 28px; background: #fff; overflow: hidden; }
+.svc__stage { position: relative; height: 250px; margin: 10px 10px 0; border-radius: 20px; background: var(--paper); overflow: hidden; display: grid; place-items: center; }
+.svc__stage .ui { width: 300px; }
+.svc__stage svg.rings { position: absolute; width: 520px; height: 520px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.svc__body { padding: 26px 28px 30px; }
+.svc__body h3 { font-size: 25px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
+.svc__body p { margin-top: 8px; font-size: 15.5px; color: var(--muted); }
+.svc__body .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--blue); }
+.call { display: flex; align-items: center; gap: 14px; }
+.call .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 18px; }
+
+/* network block */
+.net { padding: 110px 0 90px; }
+.net__grid { display: grid; grid-template-columns: 520px 1fr; gap: 40px; align-items: center; }
+.net__stats { margin-top: 40px; display: grid; gap: 0; border-top: 1px solid var(--ink-line); }
+.net__stats li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--ink-line); font-size: 16px; }
+.net__stats li i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--blue-light); }
+.net__stats li.r1 i { background: var(--blue); border-color: var(--blue); }
+.net__stats li b { font-size: 26px; font-weight: 700; letter-spacing: -.04em; }
+.net__map { position: relative; height: 640px; }
+.net__map svg { position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; transform: translate(-50%, -50%); }
+.net__map .ui { position: absolute; width: 270px; }
+.n-block { right: 0; top: 70px; }
+.n-ok { left: 20px; bottom: 60px; }
+.compare { margin-top: 90px; border-radius: 28px; background: var(--ink-2); overflow: hidden; }
+.compare .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: center; padding: 0 30px; height: 66px; border-bottom: 1px solid var(--ink-line); font-size: 15.5px; color: var(--ink-muted); }
+.compare .row:last-child { border-bottom: 0; }
+.compare .row span:first-child { color: #fff; }
+.compare .head { height: 58px; font-size: 13.5px; }
+.compare .us { color: #fff; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.compare .us svg { width: 18px; height: 18px; color: var(--blue-light); }
+.compare .row .col-us { position: relative; }
+.compare .hl { background: var(--ink-3); }
+
+/* case */
+.case { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.case__ph { position: relative; height: 600px; border-radius: 32px; overflow: hidden; }
+.case__ph .ui { position: absolute; left: 24px; bottom: 24px; width: 330px; }
+.tl { margin-top: 12px; display: grid; gap: 0; }
+.tl li { display: grid; grid-template-columns: 46px 16px 1fr; gap: 10px; min-height: 36px; font-size: 13.5px; }
+.tl li .t { color: var(--muted); font-size: 13px; }
+.tl li .rail { position: relative; display: flex; justify-content: center; }
+.tl li .rail::after { content: ""; position: absolute; top: 15px; bottom: -2px; width: 2px; background: #e3e6ec; }
+.tl li:last-child .rail::after { display: none; }
+.tl li .rail i { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--blue); }
+.tl li .rail i.r { background: var(--red); }
+.case__txt { display: flex; flex-direction: column; justify-content: space-between; padding: 44px; border-radius: 32px; background: #fff; }
+.case__txt .co { display: flex; justify-content: space-between; align-items: center; }
+.case__txt .co b { font-size: 20px; letter-spacing: -.03em; }
+.case__txt blockquote { margin-top: 40px; font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.who { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.who .av { width: 48px; height: 48px; }
+.who b { display: block; font-size: 15px; }
+.who span { font-size: 13.5px; color: var(--muted); }
+.res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+.res div { padding: 18px 20px; border-radius: 18px; background: var(--paper); }
+.res b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.05em; line-height: 1.05; }
+.res span { font-size: 13.5px; color: var(--muted); }
+
+/* pricing */
+.toggle { display: inline-flex; gap: 2px; padding: 5px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500; justify-self: end; }
+.toggle span { padding: 10px 18px; border-radius: 999px; color: var(--muted); }
+.toggle span.on { background: var(--ink); color: #fff; }
+.toggle em { font-style: normal; margin-left: 6px; color: var(--blue-light); }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.plan { padding: 34px; border-radius: 30px; background: #fff; }
+.plan .nm { display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.plan > p { margin-top: 6px; font-size: 15px; color: var(--muted); min-height: 48px; }
+.plan .pr { display: flex; align-items: baseline; gap: 8px; margin-top: 28px; font-size: 58px; font-weight: 700; letter-spacing: -.06em; line-height: 1; }
+.plan .pr span { font-size: 14.5px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.plan .btn { width: 100%; justify-content: center; margin-top: 28px; }
+.plan ul { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 13px; font-size: 15px; }
+.plan li { display: flex; gap: 10px; align-items: center; }
+.plan li svg { width: 18px; height: 18px; color: var(--blue); }
+.plan--hot { background: var(--ink); color: #fff; }
+.plan--hot > p, .plan--hot .pr span { color: var(--ink-muted); }
+.plan--hot ul { border-color: var(--ink-line); }
+.plan--hot li svg { color: var(--blue-light); }
+.plan--hot .pill { background: var(--blue); color: #fff; }
+.plan--hot .pill::before { background: #fff; }
+.badges { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 22px 30px; border-radius: 24px; background: #fff; font-size: 14.5px; font-weight: 600; }
+.badges span { display: flex; align-items: center; gap: 10px; }
+.badges svg { width: 20px; height: 20px; color: var(--blue); }
+.badges small { font-size: 14px; font-weight: 400; color: var(--muted); }
+
+/* faq */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.faq .lede { margin-top: 24px; max-width: 26em; }
+.faq ul { display: grid; gap: 10px; align-content: start; }
+.faq li { padding: 24px 28px; border-radius: 22px; background: #fff; }
+.faq .q { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.faq .q i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); font-style: normal; flex: none; }
+.faq li.open .q i { background: var(--ink); color: #fff; }
+.faq li p { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
+
+/* cta */
+.cta { margin-top: 140px; padding: 96px 0; }
+.cta__in { position: relative; display: grid; grid-template-columns: 680px 1fr; }
+.cta .lede { margin-top: 22px; max-width: 30em; }
+.form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 38px; }
+.form div { height: 58px; padding: 0 22px; display: flex; align-items: center; border-radius: 999px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ink-line); color: var(--ink-muted); font-size: 15px; }
+.form .btn { height: 58px; }
+.cta__in small { display: block; margin-top: 16px; font-size: 13.5px; color: var(--ink-muted); }
+.cta svg.rings { position: absolute; right: -260px; top: 50%; width: 820px; height: 820px; transform: translateY(-50%); }
+.sos { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); width: 320px; }
+.sos .call { margin-top: 14px; }
+.sos .call b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.sos .call span { font-size: 12.5px; color: var(--muted); }
+
+/* footer */
+.foot { margin-top: 120px; overflow: hidden; }
+.foot__top { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 40px; padding-bottom: 60px; }
+.foot__top p { margin-top: 16px; font-size: 15px; color: var(--muted); max-width: 22em; }
+.foot__top h6 { font-size: 14px; font-weight: 600; color: var(--muted); }
+.foot__top ul { margin-top: 18px; display: grid; gap: 10px; font-size: 15px; }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 500; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.foot__bar { display: flex; justify-content: space-between; padding: 22px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.foot__mark { height: 200px; overflow: hidden; }
+.foot__mark span { display: block; font-size: 384px; font-weight: 800; line-height: .78; letter-spacing: -.065em; color: var(--blue); text-align: center; margin-top: 2px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f55ff"/><path d="M10 30V15h4v4h4v-4h4v4h4v-4h4v15z" fill="#fff"/></symbol>
+    <symbol id="arr" viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chk" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="phone" viewBox="0 0 20 20"><path d="M6.6 3.5h-2a1 1 0 0 0-1 1.1c.6 6.1 5.7 11.2 11.8 11.8a1 1 0 0 0 1.1-1v-2l-3.2-1.4-1.6 1.6a9 9 0 0 1-4.2-4.2l1.6-1.6z" fill="currentColor"/></symbol>
+    <symbol id="shield" viewBox="0 0 20 20"><path d="M10 2.5l6 2.3v4.6c0 3.8-2.6 6.9-6 8.1-3.4-1.2-6-4.3-6-8.1V4.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 10l2 2 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="minus" viewBox="0 0 20 20"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="x" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="c1" viewBox="0 0 22 22"><rect x="2" y="2" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 11h8" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="c2" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="11" cy="11" r="3" fill="currentColor"/></symbol>
+    <symbol id="c3" viewBox="0 0 22 22"><path d="M2 18L11 3l9 15z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="c4" viewBox="0 0 22 22"><path d="M3 6h16M3 11h11M3 16h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="c5" viewBox="0 0 22 22"><path d="M4 4h6v6H4zM12 12h6v6h-6z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- HERO (dark block) -->
+<section class="block" style="margin-top:16px">
+  <div class="wrap">
+    <header class="nav">
+      <div class="logo"><svg><use href="#mark"/></svg>parapet</div>
+      <ul><li>Platform</li><li>Services</li><li>How it works</li><li>Pricing</li><li>Company</li></ul>
+      <div class="nav__r"><span>Under attack?</span><span>Log in</span><span class="btn btn--blue">Book a demo</span></div>
+    </header>
+    <div class="hero hero__in">
+      <div>
+        <span class="hero__badge"><b>New</b>Parapet Identity stops account takeovers in seconds</span>
+        <h1>Attacks don't sleep.<span>Neither do we.</span></h1>
+        <p class="lede">Parapet is the 24/7 security team for growing businesses. Our analysts watch your laptops, cloud and inboxes around the clock, and shut threats down before they spread.</p>
+        <div class="hero__cta">
+          <span class="btn btn--blue">Book a demo <span class="ic"><svg><use href="#arr"/></svg></span></span>
+          <span class="btn btn--ghost">See how it works</span>
+        </div>
+        <div class="trust">
+          <div><b>6 min</b><span>median time to contain</span></div>
+          <div><b>1,400+</b><span>businesses protected</span></div>
+          <div><b>62</b><span>in-house analysts, UK based</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <svg class="rings" data-rings="hero" viewBox="0 0 860 860"></svg>
+        <div class="stage__ph"><img src="https://images.pexels.com/photos/5473298/pexels-photo-5473298.jpeg?auto=compress&cs=tinysrgb&w=1600" alt=""></div>
+        <div class="ui h-inc">
+          <div class="ui__top"><span>Incident · 03:12</span><span class="pill ok">Contained</span></div>
+          <div class="ui__title">Ransomware stopped on a finance laptop</div>
+          <div class="track"><i></i><i></i><i></i></div>
+          <div class="steps3"><div><b>03:12</b>Detected</div><div><b>03:17</b>Isolated</div><div><b>03:31</b>Reported</div></div>
+        </div>
+        <div class="ui h-ana">
+          <span class="av"><img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt=""></span>
+          <div><b>Priya is on it</b><span>Your lead analyst</span></div>
+        </div>
+        <div class="ui h-mttc">
+          <div class="ui__top"><span>Time to contain</span></div>
+          <div class="ui__val">5m 48s</div>
+          <div class="bars"><i style="--h:90%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i class="on" style="--h:40%"></i></div>
+        </div>
+        <div class="ui h-dev">
+          <div class="ui__top"><span>Devices protected</span></div>
+          <div class="ui__val">2,418<small>of 2,418</small></div>
+          <div class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="wrap logos">
+  <p>Watching over 1,400 businesses, including</p>
+  <ul>
+    <li><svg><use href="#c1"/></svg>Fenwick</li>
+    <li><svg><use href="#c2"/></svg>Orbitly</li>
+    <li><svg><use href="#c3"/></svg>Northvale</li>
+    <li><svg><use href="#c4"/></svg>ledgerline</li>
+    <li><svg><use href="#c5"/></svg>Hartwell &amp; Co</li>
+  </ul>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <div><span class="eyebrow">How it works</span><h2 class="h2">From first alert<span>to fixed in minutes.</span></h2></div>
+    <p class="lede">You see everything we see. The Parapet console shows every alert, every action our analysts take and the report at the end.</p>
+  </div>
+  <div class="cons">
+    <div class="points">
+      <div class="point on"><span class="n">1</span><h4>We spot it</h4><p>Every signal from your devices, cloud and email is checked by a person, not just a rule.</p><div class="time"><span>Alert raised</span><b>0:00</b></div></div>
+      <div class="point"><span class="n">2</span><h4>We stop it</h4><p>Your analyst isolates the device and locks the account. No call to you needed.</p><div class="time"><span>Contained</span><b>+6 min</b></div></div>
+      <div class="point"><span class="n">3</span><h4>We tell you</h4><p>A plain-English report: what happened, what we did, what to fix.</p><div class="time"><span>Report sent</span><b>+20 min</b></div></div>
+    </div>
+    <div class="app">
+      <aside class="app__side">
+        <div class="logo"><svg><use href="#mark"/></svg>parapet</div>
+        <ul>
+          <li class="on">Overview</li>
+          <li>Incidents <em>1</em></li>
+          <li>Devices</li>
+          <li>People</li>
+          <li>Cloud</li>
+          <li>Email</li>
+          <li>Reports</li>
+        </ul>
+      </aside>
+      <div class="app__main">
+        <div class="app__top"><h5>Good morning, Dan</h5><div class="tabs"><span>Today</span><span class="on">7 days</span><span>30 days</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><small>Alerts checked</small><b>1,926</b><span>100% by a person</span></div>
+          <div class="kpi"><small>Real threats</small><b>4</b><span>All contained</span></div>
+          <div class="kpi"><small>Time to contain</small><b>5m 48s</b><span>41s faster</span></div>
+        </div>
+        <div class="table">
+          <div class="tr th"><span>Time</span><span>What happened</span><span>Where</span><span>Who</span><span>Status</span></div>
+          <div class="tr hl"><span class="t">03:12</span><span>Ransomware behaviour</span><span class="dev">Finance laptop</span><span class="av"><img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill bad">Isolated</span></div>
+          <div class="tr"><span class="t">02:47</span><span>Sign-in from a new country</span><span class="dev">j.ortiz</span><span class="av"><img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill ok">Locked</span></div>
+          <div class="tr"><span class="t">01:20</span><span>Phishing link clicked</span><span class="dev">Outlook</span><span class="av"><img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill ok">Blocked</span></div>
+          <div class="tr"><span class="t">Yest.</span><span>Public file share found</span><span class="dev">AWS</span><span class="av"><img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill ok">Fixed</span></div>
+          <div class="tr"><span class="t">Yest.</span><span>Unusual PowerShell script</span><span class="dev">Build server</span><span class="av"><img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill neutral">Safe</span></div>
+          <div class="tr"><span class="t">Mon</span><span>New admin added after hours</span><span class="dev">Microsoft 365</span><span class="av"><img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill ok">Reverted</span></div>
+          <div class="tr"><span class="t">Mon</span><span>Outdated VPN software</span><span class="dev">Office gateway</span><span class="av"><img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt=""></span><span class="pill ok">Patched</span></div>
+        </div>
+        <div class="app__foot"><span>Showing 7 of 1,926 alerts this week</span><span class="more">View all alerts <svg><use href="#arr"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <div><span class="eyebrow">What we cover</span><h2 class="h2">One team watching<span>everything you run.</span></h2></div>
+    <p class="lede">Software alone sends you alerts. Parapet sends a person, from our own operations centres in London and Leeds.</p>
+  </div>
+  <div class="svc">
+    <div class="svc__card">
+      <div class="svc__stage">
+        <svg class="rings" data-rings="mini" viewBox="0 0 520 520"></svg>
+        <div class="ui" style="position:relative">
+          <div class="ui__top"><span>Laptop · 01:20</span><span class="pill ok">Blocked</span></div>
+          <div class="ui__title">Phishing link clicked by a.chen</div>
+          <div class="ui__sub">Page blocked, password reset, inbox swept</div>
+        </div>
+      </div>
+      <div class="svc__body"><h3>Devices and email</h3><p>Every laptop, server and inbox watched 24/7, with phishing caught before it lands.</p><span class="more">Learn more <svg><use href="#arr"/></svg></span></div>
+    </div>
+    <div class="svc__card">
+      <div class="svc__stage">
+        <svg class="rings" data-rings="mini" viewBox="0 0 520 520"></svg>
+        <div class="ui" style="position:relative">
+          <div class="ui__top"><span>Cloud posture</span><span class="pill ok">Healthy</span></div>
+          <div class="ui__val">92<small>/ 100</small></div>
+          <div class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+        </div>
+      </div>
+      <div class="svc__body"><h3>Cloud and identity</h3><p>AWS, Azure and Microsoft 365 checked daily, and risky sign-ins locked the moment they happen.</p><span class="more">Learn more <svg><use href="#arr"/></svg></span></div>
+    </div>
+    <div class="svc__card">
+      <div class="svc__stage">
+        <svg class="rings" data-rings="mini" viewBox="0 0 520 520"></svg>
+        <div class="ui" style="position:relative">
+          <div class="ui__top"><span>Emergency line</span><span class="pill ok">Answered</span></div>
+          <div class="call" style="margin-top:12px"><span class="ic"><svg><use href="#phone"/></svg></span><div><div class="ui__title" style="margin:0">0800 046 1190</div><div class="ui__sub">Picked up in 40 seconds</div></div></div>
+        </div>
+      </div>
+      <div class="svc__body"><h3>Incident response</h3><p>Already breached? Our response team is on site or on the call within the hour, customer or not.</p><span class="more">Learn more <svg><use href="#arr"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK (dark block) -->
+<section class="block net" style="margin-top:140px">
+  <div class="wrap">
+    <div class="net__grid">
+      <div>
+        <span class="eyebrow">Your perimeter, live</span>
+        <h2 class="h2">Every device.<span>Every login.</span></h2>
+        <p class="lede" style="margin-top:22px">Parapet maps everything you run into three rings and watches each one. When something knocks, it's stopped at the wall.</p>
+        <ul class="net__stats">
+          <li class="r1"><i></i><span>Devices: laptops, phones, servers</span><b>2,418</b></li>
+          <li><i></i><span>Cloud accounts and apps</span><b>36</b></li>
+          <li><i></i><span>People and sign-ins</span><b>912</b></li>
+        </ul>
+      </div>
+      <div class="net__map">
+        <svg data-rings="net" viewBox="0 0 700 700"></svg>
+        <div class="ui n-block">
+          <div class="ui__top"><span>Sign-in · 02:47</span><span class="pill bad">Blocked</span></div>
+          <div class="ui__title">Login attempt from Lagos for j.ortiz</div>
+          <div class="ui__sub">Account locked, Dan notified</div>
+        </div>
+        <div class="ui n-ok">
+          <div class="ui__top"><span>This week</span></div>
+          <div class="ui__val">41.8M<small>events checked</small></div>
+          <div class="bars"><i style="--h:60%"></i><i style="--h:72%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:74%"></i><i style="--h:52%"></i><i class="on" style="--h:90%"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="compare">
+      <div class="row head"><span>For a 250-person business</span><span class="us">Parapet</span><span>Hire an in-house team</span><span>Antivirus only</span></div>
+      <div class="row"><span>Someone watching at 3am</span><span class="us"><svg><use href="#chk"/></svg>Always</span><span>Needs 6 hires</span><span>No</span></div>
+      <div class="row"><span>Median time to contain</span><span class="us">6 minutes</span><span>Hours</span><span>Days, if ever</span></div>
+      <div class="row"><span>Cost per year</span><span class="us">£40,800</span><span>£420,000+</span><span>£9,000</span></div>
+      <div class="row"><span>Live in</span><span class="us">One afternoon</span><span>6–9 months</span><span>A week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <div><span class="eyebrow">Case study</span><h2 class="h2">A 3am attack,<span>over by 3:17.</span></h2></div>
+    <p class="lede">How Fenwick Freight, a 900-person logistics firm, stopped ransomware before anyone in the building woke up.</p>
+  </div>
+  <div class="case">
+    <div class="case__ph">
+      <img src="https://images.pexels.com/photos/29267510/pexels-photo-29267510.jpeg?auto=compress&cs=tinysrgb&w=1300&h=1200&fit=crop" alt="">
+      <div class="ui">
+        <div class="ui__top"><span>Incident timeline</span><span class="pill ok">Closed</span></div>
+        <ul class="tl">
+          <li><span class="t">02:58</span><span class="rail"><i class="r"></i></span><span>Stolen VPN login used</span></li>
+          <li><span class="t">03:12</span><span class="rail"><i class="r"></i></span><span>Files start encrypting</span></li>
+          <li><span class="t">03:14</span><span class="rail"><i></i></span><span>Priya confirms the threat</span></li>
+          <li><span class="t">03:17</span><span class="rail"><i></i></span><span>Laptop isolated, VPN cut</span></li>
+          <li><span class="t">07:30</span><span class="rail"><i></i></span><span>Report on the CFO's desk</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="case__txt">
+      <div>
+        <div class="co"><b>Fenwick Freight</b><span class="pill neutral">Logistics · 900 staff</span></div>
+        <blockquote>"I found out about the attack from Parapet's report over breakfast. By then it was already over. That's exactly how it should work."</blockquote>
+        <div class="who"><span class="av"><img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt=""></span><div><b>Dan Whitlock</b><span>Head of IT, Fenwick Freight</span></div></div>
+      </div>
+      <div class="res">
+        <div><b>5 min</b><span>attack to isolation</span></div>
+        <div><b>£0</b><span>ransom paid</span></div>
+        <div><b>1 device</b><span>affected of 2,418</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <div><span class="eyebrow">Pricing</span><h2 class="h2">Priced per device.<span>No surprises.</span></h2></div>
+    <div class="toggle"><span>Monthly</span><span class="on">Yearly<em>save 15%</em></span></div>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <div class="nm">Essentials</div>
+      <p>Device and email protection, with analysts in office hours.</p>
+      <div class="pr">£7<span>per device / month</span></div>
+      <span class="btn btn--line">Start a 30-day trial</span>
+      <ul><li><svg><use href="#chk"/></svg>Device protection</li><li><svg><use href="#chk"/></svg>Email security</li><li><svg><use href="#chk"/></svg>Analysts 8am to 6pm</li><li><svg><use href="#chk"/></svg>Monthly report</li></ul>
+    </div>
+    <div class="plan plan--hot">
+      <div class="nm">Around the clock <span class="pill">Most chosen</span></div>
+      <p>Full 24/7 detection and response with your own lead analyst.</p>
+      <div class="pr">£16<span>per device / month</span></div>
+      <span class="btn btn--blue">Book a demo</span>
+      <ul><li><svg><use href="#chk"/></svg>Everything in Essentials</li><li><svg><use href="#chk"/></svg>Analysts 24/7, 6 min to contain</li><li><svg><use href="#chk"/></svg>Cloud and identity watching</li><li><svg><use href="#chk"/></svg>Named lead analyst</li><li><svg><use href="#chk"/></svg>Incident response included</li></ul>
+    </div>
+    <div class="plan">
+      <div class="nm">Enterprise</div>
+      <p>For 1,000+ devices, regulated industries and custom playbooks.</p>
+      <div class="pr">Custom</div>
+      <span class="btn btn--line">Talk to us</span>
+      <ul><li><svg><use href="#chk"/></svg>Everything in Around the clock</li><li><svg><use href="#chk"/></svg>Yearly penetration test</li><li><svg><use href="#chk"/></svg>Threat hunting</li><li><svg><use href="#chk"/></svg>Board-level reporting</li></ul>
+    </div>
+  </div>
+  <div class="badges">
+    <span><svg><use href="#shield"/></svg>SOC 2 Type II</span>
+    <span><svg><use href="#shield"/></svg>ISO 27001</span>
+    <span><svg><use href="#shield"/></svg>CREST accredited</span>
+    <span><svg><use href="#shield"/></svg>Cyber Essentials Plus</span>
+    <small>Your data never leaves the UK</small>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap sec faq">
+  <div><span class="eyebrow">Questions</span><h2 class="h2">Good questions<span>to ask us.</span></h2><p class="lede">Something else on your mind? Our team answers within the hour, with no sales script.</p></div>
+  <ul>
+    <li class="open"><div class="q">We already have antivirus. Why do we need Parapet?<i><svg><use href="#minus"/></svg></i></div><p>Antivirus catches known malware. Most attacks now use stolen logins and normal tools, which software alone misses. Our analysts spot the behaviour that doesn't fit, and act on it.</p></li>
+    <li><div class="q">How long does it take to get started?<i><svg><use href="#plus"/></svg></i></div></li>
+    <li><div class="q">Will it slow our laptops down?<i><svg><use href="#plus"/></svg></i></div></li>
+    <li><div class="q">What happens if you find something at 3am?<i><svg><use href="#plus"/></svg></i></div></li>
+    <li><div class="q">Do you work with our IT provider?<i><svg><use href="#plus"/></svg></i></div></li>
+  </ul>
+</section>
+
+<!-- CTA (dark block) -->
+<section class="block cta">
+  <svg class="rings" data-rings="cta" viewBox="0 0 820 820"></svg>
+  <div class="wrap cta__in">
+    <div>
+      <span class="eyebrow">Free exposure check</span>
+      <h2 class="h2">See what attackers<span>see, in 30 minutes.</span></h2>
+      <p class="lede">Book a demo and we'll scan your domain for leaked passwords, open doors and email spoofing risks. Free, private, no obligation.</p>
+      <div class="form"><div>Work email</div><div>Company website</div><span class="btn btn--blue">Get my check <svg><use href="#arr"/></svg></span></div>
+      <small>Under attack right now? Call 0800 046 1190, day or night.</small>
+    </div>
+  </div>
+  <div class="ui sos">
+    <div class="ui__top"><span>Exposure check · fenwick.co.uk</span><span class="pill bad">3 risks</span></div>
+    <div class="ui__val">71<small>/ 100</small></div>
+    <div class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+    <div class="ui__sub" style="margin-top:12px">14 staff passwords found in old breaches</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div><div class="logo"><svg><use href="#mark"/></svg>parapet</div><p>24/7 detection and response for businesses that can't afford a bad night.</p><span class="status"><i></i>All systems normal</span></div>
+    <div><h6>Services</h6><ul><li>Devices and email</li><li>Cloud and identity</li><li>Incident response</li><li>Penetration testing</li></ul></div>
+    <div><h6>Company</h6><ul><li>About</li><li>Our analysts</li><li>Careers</li><li>Press</li></ul></div>
+    <div><h6>Resources</h6><ul><li>Threat reports</li><li>Case studies</li><li>Trust centre</li><li>Status</li></ul></div>
+    <div><h6>Contact</h6><ul><li>hello@parapet.io</li><li>0800 046 1190</li><li>London and Leeds</li></ul></div>
+  </div>
+  <div class="wrap foot__bar"><span>© <span>2026</span> Parapet Security Ltd</span><span>Privacy · Terms · Responsible disclosure</span></div>
+  <div class="foot__mark"><span>parapet</span></div>
+</footer>
+
+<script>
+// Perimeter rings motif: concentric rings, nodes evenly spaced on each, hub at centre. One generator, four uses.
+const NS = 'http://www.w3.org/2000/svg';
+const cfg = {
+  hero: { size: 860, rings: [150, 270, 390], nodes: [6, 10, 14], dark: true, threat: null, hub: false },
+  net:  { size: 700, rings: [110, 200, 290], nodes: [6, 10, 14], dark: true, threat: [2, 3], hub: true },
+  cta:  { size: 820, rings: [130, 250, 370], nodes: [6, 10, 14], dark: true, threat: null, hub: true },
+  mini: { size: 520, rings: [90, 160, 230], nodes: [6, 10, 14], dark: false, threat: null, hub: false },
+};
+document.querySelectorAll('[data-rings]').forEach(svg => {
+  const c = cfg[svg.dataset.rings], m = c.size / 2;
+  const line = c.dark ? '#262c38' : '#e0e3e9', node = c.dark ? '#161a22' : '#f1f2f4', nodeLine = c.dark ? '#3a4150' : '#d4d8df';
+  let s = '';
+  c.rings.forEach((r, i) => {
+    s += `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${i === 0 && c.hub ? '#2f55ff' : line}" stroke-width="1.5"${i === 0 && c.hub ? ' stroke-opacity=".6"' : ''}/>`;
+  });
+  c.rings.forEach((r, i) => {
+    const n = c.nodes[i];
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + i * 0.35 - Math.PI / 2;
+      const x = m + r * Math.cos(a), y = m + r * Math.sin(a);
+      const isThreat = c.threat && c.threat[0] === i && c.threat[1] === k;
+      if (isThreat) {
+        const ox = m + (r + 70) * Math.cos(a), oy = m + (r + 70) * Math.sin(a);
+        s += `<path d="M${ox} ${oy}L${x} ${y}" stroke="#f0483e" stroke-width="2" stroke-dasharray="4 5"/>`;
+        s += `<circle cx="${ox}" cy="${oy}" r="7" fill="#f0483e"/>`;
+        s += `<circle cx="${x}" cy="${y}" r="16" fill="#2a1416" stroke="#f0483e" stroke-width="2"/>`;
+        s += `<path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#f0483e" stroke-width="2" stroke-linecap="round"/>`;
+      } else {
+        const on = c.dark && (k + i) % 3 === 0;
+        s += `<circle cx="${x}" cy="${y}" r="${i === 0 ? 9 : 7}" fill="${on ? '#2f55ff' : node}" stroke="${on ? '#2f55ff' : nodeLine}" stroke-width="1.5"/>`;
+      }
+    }
+  });
+  if (c.hub) {
+    s += `<circle cx="${m}" cy="${m}" r="44" fill="#2f55ff"/>`;
+    s += `<path d="M${m - 16} ${m + 14}v-22h6v6h7v-6h6v6h7v-6h6v22z" fill="#fff"/>`;
+  }
+  svg.innerHTML = s;
+});
+</script>
+</body>
+</html>
